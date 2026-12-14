@@ -254,7 +254,7 @@ footer .btn{border-color:var(--paper);box-shadow:4px 4px 0 var(--gold2)}
   <div class="wrap">
     <a class="mark" href="#top"><img src="assets/icon.png" alt="" onerror="this.remove()"><span>Greater Fool Theory</span></a>
     <nav>
-      <a class="tx" href="#previously">Previously</a>
+      <a class="tx" href="#previously">Lore</a>
       <a class="tx" href="#buy">How to buy</a>
       <button class="ico" id="replay2" type="button" aria-label="Watch the film again" title="Watch the film again"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button>
       <button class="ico" id="musicBtn" type="button" aria-label="Music off" title="Music"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="musicPath" d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="17" cy="16" r="3" fill="currentColor"/><path id="musicX" d="M3 3l18 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
@@ -284,7 +284,7 @@ footer .btn{border-color:var(--paper);box-shadow:4px 4px 0 var(--gold2)}
 
   <section id="previously">
     <div class="wrap">
-      <h2 class="big">Previously, on Greater Fool Theory</h2>
+      <h2 class="big">Lore</h2>
       <p class="lead">Same story, different fools. Nobody paid these prices because the thing was worth it. They paid because they were sure someone would pay more.</p>
       <div class="strip" id="strip">
         <div class="fr"><div class="holes t"></div><div class="y">1637</div><h3>Tulips</h3><p>At the peak in Holland, one rare bulb was said to be worth a canal house in Amsterdam. Then the buyers stopped turning up.</p><div class="holes b"></div></div>
@@ -414,8 +414,10 @@ async function leader(myRun){
     await new Promise(res => { (function f(){ const k = (performance.now()-t0)/per; drawLeader(n, Math.min(1,k)); if (k<1 && myRun===run) requestAnimationFrame(f); else res(); })(); });
   }
 }
+function seenFilm(){ try { return localStorage.getItem("gft_seen") === "1"; } catch(e){ return false; } }
 async function playFilm(){
   const myRun = ++run;
+  $("skipBtn").classList.toggle("hidden", !seenFilm());
   $("film").classList.remove("hidden","iris"); document.body.classList.add("film-on");
   $("filmbar").classList.remove("hidden"); $("dots").style.visibility = "hidden";
   projector(true);
@@ -451,7 +453,7 @@ $("musicBtn").onclick = () => { audio(); setSound(!(soundOn && !music.paused)); 
 $("replay").onclick = $("replay2").onclick = () => { scrollTo(0,0); setSound(true); playFilm(); };
 addEventListener("keydown", e => {
   if ($("film").classList.contains("hidden")) return;
-  if (e.key === "Escape") closeFilm();
+  if (e.key === "Escape" && seenFilm()) closeFilm();
   if ((e.key === " " || e.key === "ArrowRight" || e.key === "Enter") && advance) { e.preventDefault(); advance(); }
 });
 if (new URLSearchParams(location.search).has("skip")) { $("film").classList.add("hidden"); document.body.classList.remove("film-on"); setSound(false); }
